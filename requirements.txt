@@ -1,0 +1,88 @@
+# Core dependencies
+torch>=2.0.0
+numpy>=1.24.0
+transformers>=4.35.0
+sentencepiece>=0.2.0
+huggingface-hub>=0.19.0
+safetensors>=0.4.0
+
+# Training
+accelerate>=0.25.0
+datasets>=2.14.0
+tiktoken>=0.5.0
+
+# Utilities
+pydantic>=2.5.0
+click>=8.1.0
+tqdm>=4.66.0
+pyyaml>=6.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Paper writing (optional)
+matplotlib>=3.8.0
+</content>
+<write_to_file>
+<path>setup.py</path>
+<content>
+from setuptools import setup, find_packages
+
+setup(
+    name="neuroram",
+    version="0.1.0",
+    description="NeuroRAM: Memory-Addressable AI Architecture",
+    packages=find_packages(),
+    python_requires=">=3.10",
+    install_requires=[
+        "torch>=2.0.0",
+        "numpy>=1.24.0",
+        "transformers>=4.35.0",
+        "sentencepiece>=0.2.0",
+        "huggingface-hub>=0.19.0",
+        "safetensors>=0.4.0",
+        "accelerate>=0.25.0",
+        "datasets>=2.14.0",
+        "tiktoken>=0.5.0",
+        "pydantic>=2.5.0",
+        "click>=8.1.0",
+        "tqdm>=4.66.0",
+        "pyyaml>=6.0",
+    ],
+    extras_require={
+        "dev": ["pytest>=7.4.0", "pytest-cov>=4.1.0"],
+        "paper": ["matplotlib>=3.8.0"],
+    },
+)
+</content>
+<write_to_file>
+<path>neuroram/__init__.py</path>
+<content>
+"""
+NeuroRAM: Memory-Addressable AI Architecture
+
+A novel neural architecture that replaces traditional layer-by-layer
+computation with addressable memory retrieval.
+
+Components:
+- IndexWeight: Lightweight router that maps inputs to memory addresses
+- FullWeight: Massive addressable knowledge store (Neural RAM)
+- MemoryAllocationUnit: Validates, retrieves, and blends memory chunks
+- Addressing: Hash function and collision resolution
+- Converter: Convert existing open weights to NeuroRAM format
+- Trainer: Multi-stage training pipeline
+- Inference: Inference pipeline
+"""
+
+__version__ = "0.1.0"
+__all__ = [
+    "architecture",
+    "index_weight",
+    "full_weight",
+    "memory_unit",
+    "addressing",
+    "converter",
+    "trainer",
+    "inference",
+]
